@@ -1,0 +1,15 @@
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+
+
+
+    # /utilisateur → redirige vers l'espace utilisateur (connexion obligatoire)
+utilisateur_redirect:
+    path: /utilisateur
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    defaults:
+        route: user_dashboard
+        permanent: false

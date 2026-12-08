@@ -1,0 +1,54 @@
+security:
+    # L'admin a aussi tous les droits d'un utilisateur
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_USER
+
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\Utilisateur
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|css|images|js|uploads)/)
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+
+            # Connexion par formulaire
+            form_login:
+                login_path: app_login                   # la page de connexion
+                check_path: app_login                   # où le formulaire est envoyé
+                enable_csrf: true                       # protection contre les attaques
+                default_target_path: app_after_login    # où aller après la connexion
+
+            # Déconnexion
+            logout:
+                path: app_logout
+                target: app_home                        # retour à l'accueil
+
+            # "Se souvenir de moi" = 7 jours
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800
+
+    # Qui a le droit d'aller où
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }        # réservé à l'admin
+        - { path: ^/mon-espace, roles: ROLE_USER }    # utilisateur connecté
+        - { path: ^/adoption, roles: ROLE_USER }      # demander une adoption = connecté
+        # tout le reste (accueil, animaux) est PUBLIC
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

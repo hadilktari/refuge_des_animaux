@@ -1,0 +1,38 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block admin_content %}
+
+    <h1 class="admin-page-title"><i class="fa-solid fa-tags"></i>{{ titre }}</h1>
+
+    <div class="admin-box" style="max-width: 600px;">
+        {{ form_start(form) }}
+
+            {# Nom #}
+            {{ form_row(form.nom) }}
+
+            {# Photo actuelle (seulement en modification) #}
+            {% if categorie.image %}
+                <div class="mb-2">
+                    <p class="mb-1 fw-semibold">Photo actuelle :</p>
+                    <img src="{{ asset('uploads/categories/' ~ categorie.image) }}" alt="{{ categorie.nom }}"
+                         style="width:140px; height:100px; object-fit:cover; border-radius:12px;">
+                </div>
+            {% endif %}
+
+            {# Choisir une photo #}
+            {{ form_row(form.imageFile) }}
+            {% if categorie.image %}
+                <p class="text-muted small">Laissez vide pour garder la photo actuelle.</p>
+            {% endif %}
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-violet">
+                    <i class="fa-solid fa-check me-1"></i> Enregistrer
+                </button>
+                <a href="{{ path('admin_categorie_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+
+        {{ form_end(form) }}
+    </div>
+
+{% endblock %}

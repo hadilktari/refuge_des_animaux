@@ -1,0 +1,99 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block admin_content %}
+
+    <h1 class="admin-page-title"><i class="fa-solid fa-house"></i>Tableau de bord administrateur</h1>
+
+    {# ===== Les 4 cartes ===== #}
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-bleu">
+                <i class="fa-solid fa-paw"></i>
+                <div class="stat-label">Total Animaux</div>
+                <div class="stat-value">{{ nbAnimaux }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-vert">
+                <i class="fa-solid fa-tag"></i>
+                <div class="stat-label">Catégories</div>
+                <div class="stat-value">{{ nbCategories }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-orange">
+                <i class="fa-solid fa-users"></i>
+                <div class="stat-label">Utilisateurs</div>
+                <div class="stat-value">{{ nbUtilisateurs }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-violet">
+                <i class="fa-solid fa-handshake"></i>
+                <div class="stat-label">Demandes</div>
+                <div class="stat-value">{{ nbDemandes }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        {# =====  Statut des animaux ===== #}
+        <div class="col-lg-5">
+            <div class="admin-box h-100">
+                <h5 class="fw-bold mb-4">Statut des animaux</h5>
+
+                {% set pct = nbAnimaux > 0 ? (nbDisponibles / nbAnimaux * 100)|round : 0 %}
+
+                <div class="d-flex align-items-center gap-4">
+                    <div class="donut" style="--pct: {{ pct }}%;"></div>
+                    <div>
+                        <p class="mb-2"><span class="legende-point" style="background:#23a35a"></span>Disponibles ({{ nbDisponibles }})</p>
+                        <p class="mb-0"><span class="legende-point" style="background:#ef9a2a"></span>Adoptés ({{ nbAdoptes }})</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# ===== Demandes récentes ===== #}
+        <div class="col-lg-7">
+            <div class="admin-box h-100">
+                <h5 class="fw-bold mb-3">Demandes récentes</h5>
+
+                {% if demandesRecentes is empty %}
+                    <p class="text-muted text-center my-4">Aucune demande pour le moment.</p>
+                {% else %}
+                    <table class="table align-middle mb-0 table-demandes">
+                        <tbody>
+                            {% for demande in demandesRecentes %}
+                                <tr>
+                                    <td style="width:60px;">
+                                        {% if demande.animal.image %}
+                                            <img src="{{ asset('uploads/animaux/' ~ demande.animal.image) }}" alt="{{ demande.animal.nom }}">
+                                        {% endif %}
+                                    </td>
+                                    <td class="fw-semibold">{{ demande.animal.nom }}</td>
+                                    <td>{{ demande.dateDemande|date('d/m/Y') }}</td>
+                                    <td class="text-center">
+                                        {% if demande.statut == 'en_attente' %}
+                                            <span class="badge-statut badge-en_attente">En attente</span>
+                                        {% elseif demande.statut == 'acceptee' %}
+                                            <span class="badge-statut badge-acceptee">Acceptée</span>
+                                        {% else %}
+                                            <span class="badge-statut badge-refusee">Refusée</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{{ path('admin_demande_index') }}" class="btn-voir" title="Voir"><i class="fa-solid fa-eye"></i></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}

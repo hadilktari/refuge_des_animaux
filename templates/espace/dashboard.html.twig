@@ -1,0 +1,44 @@
+{% extends 'espace/base_espace.html.twig' %}
+
+{% block espace_content %}
+
+    <h1 class="admin-page-title"><i class="fa-solid fa-house"></i>Mon tableau de bord</h1>
+
+    {# ===== Les 4 cartes ===== #}
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-bleu">
+                <i class="fa-solid fa-paw"></i>
+                <div class="stat-label">Animaux disponibles</div>
+                <div class="stat-value">{{ nbDisponibles }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-rose">
+                <i class="fa-solid fa-heart"></i>
+                <div class="stat-label">Mes demandes</div>
+                <div class="stat-value">{{ nbDemandes }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-vert">
+                <i class="fa-solid fa-circle-check"></i>
+                <div class="stat-label">Demandes acceptées</div>
+                <div class="stat-value">{{ nbAcceptees }}</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card stat-rouge">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <div class="stat-label">Demandes refusées</div>
+                <div class="stat-value">{{ nbRefusees }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-box">
+        <h5 class="fw-bold mb-3">Mes demandes d'adoption</h5>
+        {% include 'espace/_table_demandes.html.twig' %}
+    </div>
+
+{% endblock %}

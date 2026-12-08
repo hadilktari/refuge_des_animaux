@@ -1,0 +1,247 @@
+/* ===== Couleurs de la maquette ===== */
+:root {
+    --violet: #5b3c8c;
+    --violet-dark: #432a6b;
+    --violet-light: #efe8f8;
+    --text: #2d2440;
+}
+body { font-family: 'Poppins', sans-serif; background: #fbf9fe; color: var(--text); }
+a { color: var(--violet); }
+.script { font-family: 'Dancing Script', cursive; }
+
+/* ===== Boutons ===== */
+.btn-violet { background: var(--violet); color: #fff; border: none; border-radius: 10px; padding: .65rem 1.4rem; font-weight: 600; }
+.btn-violet:hover { background: var(--violet-dark); color: #fff; }
+.btn-outline-violet { border: 1.5px solid var(--violet); color: var(--violet); border-radius: 10px; font-weight: 500; }
+.btn-outline-violet:hover { background: var(--violet); color: #fff; }
+
+/* ===== Navbar ===== */
+.navbar-refuge { background: #fff; box-shadow: 0 2px 12px rgba(91,60,140,.08); padding: .8rem 0; }
+.navbar-refuge .navbar-brand { font-weight: 700; color: var(--violet-dark); }
+.navbar-refuge .navbar-brand i { color: var(--violet); font-size: 1.6rem; margin-right: .4rem; }
+.navbar-refuge .nav-link { color: var(--text); font-weight: 500; margin: 0 .2rem; border-radius: 8px; padding: .45rem 1rem !important; }
+.navbar-refuge .nav-link.active,
+.navbar-refuge .nav-link:hover { background: var(--violet); color: #fff; }
+
+/* ===== Badges de statut ===== */
+.badge-statut { padding: .35em .9em; border-radius: 8px; font-weight: 600; font-size: .8rem; }
+.badge-disponible, .badge-acceptee { background: #e1f5e4; color: #2e7d32; }
+.badge-adopte { background: #ebe9ef; color: #555; }
+.badge-en_attente { background: #ffefd2; color: #e08a00; }
+.badge-refusee { background: #fde4e4; color: #c62828; }
+
+/* ===== Pages connexion / inscription ===== */
+.auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; background: var(--violet-light); }
+.auth-card { width: 100%; max-width: 1000px; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 15px 40px rgba(67,42,107,.15); }
+.auth-side { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             text-align: center; padding: 3rem 2rem 15rem; min-height: 560px; overflow: hidden; }
+.auth-side h2 { font-weight: 700; }
+.auth-side .script { font-size: 1.9rem; line-height: 1.3; }
+.auth-logo { font-size: 4.5rem; margin-bottom: 1rem; }
+.auth-side-dark { background: linear-gradient(160deg, #5b3c8c, #3f2766); color: #fff; }
+.auth-side-light { color: var(--violet-dark); }
+
+/* Silhouette chien + chat recolorée automatiquement */
+.auth-silhouette { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 85%; height: 240px;
+    -webkit-mask: var(--img) no-repeat bottom center / contain; mask: var(--img) no-repeat bottom center / contain; }
+.auth-side-dark .auth-silhouette { background: rgba(255,255,255,.35); }
+.auth-side-light .auth-silhouette { background: var(--violet); opacity: .8; }
+.auth-heart { position: absolute; left: 2rem; bottom: 45%; font-size: 2rem; opacity: .8; }
+.paw-deco { position: absolute; color: var(--violet); opacity: .18; }
+
+/* Inscription : fond violet clair + carte blanche à droite */
+.auth-card-light { background: transparent; box-shadow: none; }
+.auth-form-box { background: #fff; border-radius: 22px; box-shadow: 0 15px 40px rgba(67,42,107,.12); padding: 3rem; }
+
+.auth-form { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+.auth-title { font-weight: 700; font-size: 2rem; text-align: center; margin-bottom: 2rem; }
+.auth-title i { color: var(--violet); margin-right: .6rem; }
+
+/* Champs avec icône */
+.input-icon .input-group-text { background: #fff; border-right: 0; color: var(--violet); min-width: 46px; justify-content: center; }
+.input-icon .form-control { border-left: 0; padding: .75rem; }
+.input-icon .form-control:focus { box-shadow: none; border-color: #dee2e6; }
+.input-icon:focus-within { box-shadow: 0 0 0 .2rem rgba(91,60,140,.15); border-radius: .375rem; }
+.form-check-input:checked { background-color: var(--violet); border-color: var(--violet); }
+
+
+/* =========================================================
+   PAGE D'ACCUEIL
+   ========================================================= */
+
+/* ===== Grande photo (hero) ===== */
+.hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    /* fondu blanc à gauche + photo à droite */
+    background:
+        linear-gradient(90deg, #fbf9fe 0%, rgba(251,249,254,.92) 28%, rgba(251,249,254,0) 58%),
+        var(--hero) center right / cover no-repeat;
+}
+.hero-content { position: relative; z-index: 2; max-width: 520px; }
+.hero h1 { font-size: 3.3rem; font-weight: 700; line-height: 1.15; color: var(--text); }
+.hero h1 i { color: var(--violet); font-size: 2.6rem; }
+.hero p { font-size: 1.25rem; margin: 1rem 0 1.8rem; }
+
+/* Vague blanche en bas de la photo */
+.hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 110px; z-index: 1; }
+
+/* Petites décorations (patte + cœur) */
+.hero-deco { position: absolute; z-index: 2; color: var(--violet); opacity: .55; }
+
+/* ===== Titre de section ===== */
+.section-title { font-weight: 700; font-size: 1.8rem; text-align: center; margin-bottom: 2rem; }
+.section-title i { color: var(--violet); margin-right: .5rem; }
+
+/* ===== Cartes des animaux ===== */
+.animal-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(67,42,107,.10);
+    transition: transform .2s, box-shadow .2s;
+}
+.animal-card:hover { transform: translateY(-5px); box-shadow: 0 12px 26px rgba(67,42,107,.18); }
+.animal-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.animal-card .badge-statut { position: absolute; right: 10px; bottom: 10px; }
+
+/* Si l'animal n'a pas encore de photo */
+.animal-noimg {
+    height: 210px; display: flex; align-items: center; justify-content: center;
+    background: var(--violet-light); color: var(--violet); font-size: 3rem;
+}
+
+/* Message quand il n'y a aucun animal */
+.empty-box { background: var(--violet-light); border-radius: 16px; padding: 3rem; text-align: center; color: var(--violet-dark); }
+
+
+
+
+
+
+
+/* =========================================================
+   ESPACE ADMIN
+   ========================================================= */
+
+/* ===== Mise en page : menu à gauche + contenu ===== */
+.admin-wrapper { display: flex; min-height: calc(100vh - 70px); }
+
+.admin-sidebar {
+    width: 240px; flex-shrink: 0;
+    background: linear-gradient(180deg, #4a2f75, #3a2360);
+    color: #fff; padding: 1.5rem 1rem;
+}
+.admin-sidebar .admin-title { text-align: center; margin-bottom: 1.5rem; }
+.admin-sidebar .admin-title i { font-size: 2rem; display: block; margin-bottom: .3rem; }
+.admin-sidebar .admin-title span { font-size: 1.4rem; font-weight: 700; }
+
+.admin-sidebar .nav-link {
+    color: rgba(255,255,255,.9); border-radius: 10px;
+    padding: .7rem 1rem; margin-bottom: .3rem; font-weight: 500;
+}
+.admin-sidebar .nav-link i { width: 24px; margin-right: .5rem; }
+.admin-sidebar .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+.admin-sidebar .nav-link.active { background: #6c4ba3; color: #fff; }
+
+.admin-content { flex: 1; padding: 2rem; background: #fbf9fe; }
+.admin-page-title { font-weight: 700; font-size: 1.6rem; margin-bottom: 1.5rem; }
+.admin-page-title i { color: var(--violet); margin-right: .6rem; }
+
+/* ===== Cartes de statistiques (tableau de bord) ===== */
+.stat-card { border-radius: 16px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+.stat-card i { font-size: 2.2rem; margin-bottom: .6rem; }
+.stat-card .stat-label { font-weight: 600; }
+.stat-card .stat-value { font-size: 2rem; font-weight: 700; color: var(--text); }
+.stat-bleu   { background: #eaf1fd; } .stat-bleu i, .stat-bleu .stat-label     { color: #2b6fd6; }
+.stat-vert   { background: #e7f6ec; } .stat-vert i, .stat-vert .stat-label     { color: #23a35a; }
+.stat-orange { background: #fdf0e6; } .stat-orange i, .stat-orange .stat-label { color: #ef7d22; }
+.stat-violet { background: #f1ebfa; } .stat-violet i, .stat-violet .stat-label { color: #7b4fc4; }
+.stat-rose   { background: #fdecef; } .stat-rose i, .stat-rose .stat-label     { color: #e5395b; }
+.stat-rouge  { background: #fdeceb; } .stat-rouge i, .stat-rouge .stat-label   { color: #e04040; }
+
+/* ===== Boîte blanche (tableaux, formulaires) ===== */
+.admin-box { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 14px rgba(67,42,107,.07); }
+
+/* ===== Cartes animaux (admin) ===== */
+.admin-animal-card .card-body { display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem; }
+.admin-animal-card .animal-nom { font-weight: 700; }
+.admin-animal-card .badge-statut { position: static; }
+.admin-actions { display: flex; justify-content: center; gap: .5rem; padding: 0 1rem 1rem; }
+.btn-icon { width: 36px; height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; border: none; color: #fff; }
+.btn-edit   { background: #3b7be8; } .btn-edit:hover   { background: #2a62c4; color: #fff; }
+.btn-delete { background: #e53e3e; } .btn-delete:hover { background: #c53030; color: #fff; }
+
+
+/* =========================================================
+   ESPACE UTILISATEUR
+   ========================================================= */
+.user-wrapper { display: flex; min-height: calc(100vh - 70px); }
+
+/* Menu à gauche (clair) */
+.user-sidebar {
+    width: 240px; flex-shrink: 0;
+    background: #f4effa; padding: 2rem 1rem;
+    border-right: 1px solid #e8e0f3;
+}
+.user-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: #fff; border: 3px solid #e3d8f2;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto .8rem; font-size: 2.4rem; color: var(--violet-dark);
+}
+.user-hello { text-align: center; font-weight: 600; margin-bottom: 1.5rem; }
+
+.user-sidebar .nav-link {
+    color: var(--text); border-radius: 10px;
+    padding: .7rem 1rem; margin-bottom: .3rem; font-weight: 500;
+}
+.user-sidebar .nav-link i { width: 24px; margin-right: .5rem; color: var(--violet); }
+.user-sidebar .nav-link:hover { background: #e9e0f5; }
+.user-sidebar .nav-link.active { background: var(--violet); color: #fff; }
+.user-sidebar .nav-link.active i { color: #fff; }
+
+.user-content { flex: 1; padding: 2rem; background: #fbf9fe; }
+
+/* Tableau des demandes */
+.table-demandes th { font-size: .85rem; color: #555; font-weight: 600; }
+.table-demandes img { width: 55px; height: 45px; object-fit: cover; border-radius: 8px; }
+
+
+/* =====  Notifications ===== */
+.notif-bell { position: relative; font-size: 1.35rem; color: var(--violet-dark); background: none; border: none; padding: .3rem .6rem; }
+.notif-bell:hover { color: var(--violet); }
+.notif-badge {
+    position: absolute; top: -2px; right: -2px;
+    background: #e53e3e; color: #fff; font-size: .7rem; font-weight: 700;
+    min-width: 19px; height: 19px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+.notif-menu { width: 320px; padding: 0; overflow: hidden; border-radius: 14px; }
+.notif-menu .notif-titre { background: var(--violet-light); padding: .7rem 1rem; font-weight: 700; }
+.notif-menu .dropdown-item { white-space: normal; padding: .7rem 1rem; border-bottom: 1px solid #f0eaf7; }
+.notif-menu img { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; }
+
+
+/* =====  Graphique rond (tableau de bord admin) ===== */
+.donut {
+    width: 170px; height: 170px; border-radius: 50%; position: relative; flex-shrink: 0;
+    /* les couleurs et pourcentages sont donnés dans le HTML (--pct) */
+    background: conic-gradient(#23a35a 0 var(--pct), #ef9a2a var(--pct) 100%);
+}
+.donut::after {   /* le trou blanc au milieu */
+    content: ''; position: absolute; inset: 32px; background: #fff; border-radius: 50%;
+}
+.legende-point { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: .5rem; }
+.btn-voir { width: 34px; height: 34px; border-radius: 50%; background: #eaf1fd; color: #2b6fd6;
+            display: inline-flex; align-items: center; justify-content: center; }
+.btn-voir:hover { background: #2b6fd6; color: #fff; }
+
+
+/* =====  Carte (accueil) ===== */
+.map-box { border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(67,42,107,.12); }
+.map-box iframe { width: 100%; height: 320px; border: 0; display: block; }

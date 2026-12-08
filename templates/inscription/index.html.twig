@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Refuge des Animaux{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="auth-card auth-card-light row g-0 align-items-center">
+
+        <div class="col-md-6 auth-side auth-side-light">
+            <i class="fa-solid fa-paw paw-deco" style="top:8%; left:10%; font-size:2.5rem;"></i>
+            <i class="fa-solid fa-paw paw-deco" style="top:6%; left:55%; font-size:1.2rem;"></i>
+            <i class="fa-solid fa-paw paw-deco" style="top:18%; right:8%; font-size:2rem;"></i>
+            <i class="fa-solid fa-paw paw-deco" style="top:50%; left:4%; font-size:1.8rem;"></i>
+            <i class="fa-solid fa-paw paw-deco" style="top:55%; right:6%; font-size:1.8rem;"></i>
+
+            <i class="fa-solid fa-paw auth-logo"></i>
+            <h2>Refuge des Animaux</h2>
+            <p class="script mt-2">Donnez-leur une chance<br>de bonheur <i class="fa-solid fa-heart fs-5"></i></p>
+            <div class="auth-silhouette" style="--img: url('{{ asset('images/silhouette.png') }}')"></div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="auth-form-box">
+                <h1 class="auth-title"><i class="fa-solid fa-user"></i>Inscription</h1>
+
+                {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+
+                    <div class="mb-3">
+                        <div class="input-group input-icon">
+                            <span class="input-group-text"><i class="fa-solid fa-user-pen"></i></span>
+                            {{ form_widget(form.nomComplet, {attr: {placeholder: 'Nom complet'}}) }}
+                        </div>
+                        {{ form_errors(form.nomComplet) }}
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="input-group input-icon">
+                            <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                            {{ form_widget(form.email, {attr: {placeholder: 'Email'}}) }}
+                        </div>
+                        {{ form_errors(form.email) }}
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="input-group input-icon">
+                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                            {{ form_widget(form.plainPassword.first, {attr: {placeholder: 'Mot de passe'}}) }}
+                        </div>
+                        {{ form_errors(form.plainPassword) }}
+                        {{ form_errors(form.plainPassword.first) }}
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="input-group input-icon">
+                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                            {{ form_widget(form.plainPassword.second, {attr: {placeholder: 'Confirmer le mot de passe'}}) }}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-violet w-100 py-3">S'inscrire</button>
+
+                {{ form_end(form) }}
+
+                <p class="text-center mt-4 mb-0">
+                    Déjà un compte ? <a href="{{ path('app_login') }}" class="fw-semibold">Se connecter</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

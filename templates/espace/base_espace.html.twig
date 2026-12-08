@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% set route = app.request.attributes.get('_route') %}
+
+{% set notifications = app.user.demandes|filter(d => d.vue == false and d.statut != 'en_attente') %}
+
+{% block title %}Mon espace - Refuge des Animaux{% endblock %}
+
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-refuge">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="{{ path('user_dashboard') }}">
+            <i class="fa-solid fa-paw"></i>Refuge des Animaux
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+            <a class="nav-link px-3" href="{{ path('app_animaux') }}">Animaux</a>
+            <a class="nav-link px-3 {{ route == 'user_demandes' ? 'fw-bold' }}" href="{{ path('user_demandes') }}">Mes demandes</a>
+            <a class="nav-link px-3 {{ route == 'user_profil' ? 'fw-bold' }}" href="{{ path('user_profil') }}">Mon profil</a>
+
+            <div class="dropdown">
+                <button class="notif-bell" data-bs-toggle="dropdown" title="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    {% if notifications|length > 0 %}
+                        <span class="notif-badge">{{ notifications|length }}</span>
+                    {% endif %}
+                </button>
+
+                <div class="dropdown-menu dropdown-menu-end notif-menu shadow">
+                    <div class="notif-titre"><i class="fa-solid fa-bell me-2"></i>Notifications</div>
+
+                    {% for demande in notifications %}
+                        <a class="dropdown-item d-flex gap-2 align-items-center" href="{{ path('user_demandes') }}">
+                            {% if demande.animal.image %}
+                                <img src="{{ asset('uploads/animaux/' ~ demande.animal.image) }}" alt="{{ demande.animal.nom }}">
+                            {% endif %}
+                            <div>
+                                {% if demande.statut == 'acceptee' %}
+                                    <strong>{{ demande.animal.nom }}</strong> : votre demande a été
+                                    <span class="text-success fw-bold">acceptée </span>
+                                {% else %}
+                                    <strong>{{ demande.animal.nom }}</strong> : votre demande a été
+                                    <span class="text-danger fw-bold">refusée </span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    {% else %}
+                        <p class="text-muted text-center my-3 small">Aucune nouvelle notification</p>
+                    {% endfor %}
+
+                    <a class="dropdown-item text-center fw-semibold" href="{{ path('user_demandes') }}" style="color:var(--violet)">
+                        Voir toutes mes demandes
+                    </a>
+                </div>
+            </div>
+
+            <a class="btn btn-violet ms-2" href="{{ path('app_logout') }}">
+                <i class="fa-solid fa-user me-1"></i> Déconnexion
+            </a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block body %}
+<div class="user-wrapper">
+
+    <aside class="user-sidebar">
+        <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+        <p class="user-hello">Bonjour, {{ app.user.nomComplet|capitalize }} !</p>
+
+        <nav class="nav flex-column">
+            <a class="nav-link {{ route == 'user_dashboard' ? 'active' }}" href="{{ path('user_dashboard') }}">
+                <i class="fa-solid fa-house"></i>Mon tableau de bord
+            </a>
+            <a class="nav-link {{ route == 'user_demandes' ? 'active' }}" href="{{ path('user_demandes') }}">
+                <i class="fa-solid fa-clipboard-list"></i>Mes demandes
+            </a>
+            <a class="nav-link {{ route == 'user_profil' ? 'active' }}" href="{{ path('user_profil') }}">
+                <i class="fa-solid fa-user"></i>Mon profil
+            </a>
+            <a class="nav-link" href="{{ path('app_animaux') }}">
+                <i class="fa-solid fa-paw"></i>Nos animaux
+            </a>
+        </nav>
+    </aside>
+
+    <div class="user-content">
+        {% include 'partials/_flashes.html.twig' %}
+        {% block espace_content %}{% endblock %}
+    </div>
+
+</div>
+{% endblock %}

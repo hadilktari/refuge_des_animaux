@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{# Les liens du menu admin (utilisés en haut ET à gauche) #}
+{% set liens = [
+    { url: '/admin',              label: 'Tableau de bord',      icon: 'fa-house' },
+    { url: '/admin/animaux',      label: 'Animaux',              icon: 'fa-paw' },
+    { url: '/admin/categories',   label: 'Catégories',           icon: 'fa-tags' },
+    { url: '/admin/demandes',     label: "Demandes d'adoption",  icon: 'fa-clipboard-list' },
+    { url: '/admin/utilisateurs', label: 'Utilisateurs',         icon: 'fa-users' },
+] %}
+{% set page = app.request.pathInfo %}
+
+{% block title %}Administration - Refuge des Animaux{% endblock %}
+
+{# ===== Barre du haut (remplace la navbar publique) ===== #}
+{% block navbar %}
+<nav class="navbar navbar-refuge">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <i class="fa-solid fa-paw"></i>Refuge des Animaux
+        </a>
+
+        {# Liens au centre #}
+        <div class="d-none d-lg-flex gap-1">
+            {% for lien in liens %}
+                {% set actif = (lien.url == '/admin' and page == '/admin') or (lien.url != '/admin' and page starts with lien.url) %}
+                <a class="nav-link {{ actif ? 'active' }}" href="{{ lien.url }}">{{ lien.label }}</a>
+            {% endfor %}
+        </div>
+
+        {# Menu "Admin" à droite #}
+        <div class="dropdown">
+            <button class="btn fw-semibold dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="fa-solid fa-circle-user" style="color:var(--violet)"></i> Admin
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{{ path('app_home') }}"><i class="fa-solid fa-globe me-2"></i>Voir le site</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="{{ path('app_logout') }}"><i class="fa-solid fa-right-from-bracket me-2"></i>Déconnexion</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{# ===== Menu à gauche + contenu ===== #}
+{% block body %}
+<div class="admin-wrapper">
+
+    <aside class="admin-sidebar">
+        <div class="admin-title">
+            <i class="fa-solid fa-crown"></i>
+            <span>Admin</span>
+        </div>
+
+        <nav class="nav flex-column">
+            {% for lien in liens %}
+                {% set actif = (lien.url == '/admin' and page == '/admin') or (lien.url != '/admin' and page starts with lien.url) %}
+                <a class="nav-link {{ actif ? 'active' }}" href="{{ lien.url }}">
+                    <i class="fa-solid {{ lien.icon }}"></i>{{ lien.label }}
+                </a>
+            {% endfor %}
+
+            <a class="nav-link mt-2" href="{{ path('app_logout') }}">
+                <i class="fa-solid fa-circle-plus"></i>Déconnexion
+            </a>
+        </nav>
+    </aside>
+
+    <div class="admin-content">
+        {% include 'partials/_flashes.html.twig' %}
+        {% block admin_content %}{% endblock %}
+    </div>
+
+</div>
+{% endblock %}

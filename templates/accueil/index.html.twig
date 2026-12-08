@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Refuge des Animaux{% endblock %}
+
+{% block body %}
+
+<section class="hero" style="--hero: url('{{ asset('images/hero.jpg') }}')">
+    <div class="container">
+        <div class="hero-content">
+            {% include 'partials/_flashes.html.twig' %}
+            <h1>Ensemble pour<br>les animaux <i class="fa-solid fa-paw"></i></h1>
+            <p>Adoptez, offrez une seconde chance<br>à nos amis les animaux.</p>
+            <a href="{{ path('app_animaux') }}" class="btn btn-violet btn-lg">
+                Découvrir nos animaux <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <i class="fa-solid fa-paw hero-deco" style="top:24%; left:46%; font-size:2.2rem;"></i>
+    <i class="fa-regular fa-heart hero-deco" style="top:12%; right:6%; font-size:2.6rem;"></i>
+
+    <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <path d="M0,70 C360,130 720,10 1080,50 C1260,70 1380,60 1440,40 L1440,110 L0,110 Z" fill="#fbf9fe"/>
+    </svg>
+</section>
+
+
+<section id="animaux" class="container py-5">
+    <h2 class="section-title"><i class="fa-solid fa-paw"></i>Nos petits protégés</h2>
+
+    <form method="get" action="{{ path('app_animaux') }}" class="mx-auto mb-4" style="max-width: 650px;">
+        <div class="input-group input-icon shadow-sm">
+            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input type="text" name="q" class="form-control" placeholder="Rechercher par nom ou catégorie (ex : chat, Rex...)">
+            <button class="btn btn-violet" type="submit">Rechercher</button>
+        </div>
+    </form>
+
+    {% if animaux is empty %}
+        <div class="empty-box">
+            <i class="fa-solid fa-paw fs-1 mb-3"></i>
+            <p class="mb-0 fs-5">Aucun animal pour le moment. Revenez bientôt !</p>
+        </div>
+    {% else %}
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+            {% for animal in animaux %}
+                <div class="col">
+                    <a href="{{ path('app_animal_show', {id: animal.id}) }}">
+                        <div class="animal-card">
+                            {% if animal.image %}
+                                <img src="{{ asset('uploads/animaux/' ~ animal.image) }}" alt="{{ animal.nom }}">
+                            {% else %}
+                                <div class="animal-noimg"><i class="fa-solid fa-paw"></i></div>
+                            {% endif %}
+
+                            {% if animal.statut == 'disponible' %}
+                                <span class="badge-statut badge-disponible">Disponible</span>
+                            {% else %}
+                                <span class="badge-statut badge-adopte">Adopté</span>
+                            {% endif %}
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_animaux') }}" class="btn btn-outline-violet">
+            Voir tous nos animaux <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+    </div>
+</section>
+
+<footer class="py-5 mt-4" style="background: var(--violet-light);">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+
+            <div class="col-lg-5">
+                <div id="apropos" class="mb-4">
+                    <h5 class="fw-bold"><i class="fa-solid fa-paw" style="color:var(--violet)"></i> À propos</h5>
+                    <p class="mb-0">Le Refuge des Animaux recueille les chiens, chats et autres compagnons abandonnés et leur cherche une nouvelle famille.</p>
+                </div>
+
+                <div id="contact">
+                    <h5 class="fw-bold"><i class="fa-solid fa-envelope" style="color:var(--violet)"></i> Contact</h5>
+                    <p class="mb-1"><i class="fa-solid fa-location-dot me-2" style="color:var(--violet)"></i>Tunis, Tunisie</p>
+                    <p class="mb-1"><i class="fa-solid fa-phone me-2" style="color:var(--violet)"></i>+216 00 000 000</p>
+                    <p class="mb-0"><i class="fa-solid fa-at me-2" style="color:var(--violet)"></i>contact@refuge.com</p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <h5 class="fw-bold"><i class="fa-solid fa-map-location-dot" style="color:var(--violet)"></i> Où nous trouver</h5>
+                <div class="map-box">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Tunis,Tunisie&z=13&output=embed"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="text-center small text-muted mt-4 mb-0">© 2026 Refuge des Animaux 🐾</p>
+    </div>
+</footer>
+
+{% endblock %}

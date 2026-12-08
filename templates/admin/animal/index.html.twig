@@ -1,0 +1,74 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block admin_content %}
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="admin-page-title mb-0"><i class="fa-solid fa-paw"></i>Gestion des animaux</h1>
+        <a href="{{ path('admin_animal_new') }}" class="btn btn-violet">
+            <i class="fa-solid fa-plus me-1"></i> Ajouter un animal
+        </a>
+    </div>
+
+    <form method="get" action="{{ path('admin_animal_index') }}" class="mb-4">
+        <div class="input-group input-icon">
+            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input type="text" name="q" value="{{ motCle }}" class="form-control"
+                placeholder="Rechercher par nom ou catégorie...">
+            <button class="btn btn-violet" type="submit">Rechercher</button>
+        </div>
+        {% if motCle %}
+            <p class="mt-2 mb-0 small">
+                Résultats pour « <strong>{{ motCle }}</strong> » :
+                {{ animaux|length }} animal(aux) ·
+                <a href="{{ path('admin_animal_index') }}">Tout afficher</a>
+            </p>
+        {% endif %}
+    </form>
+
+    {% if animaux is empty %}
+        <div class="empty-box">
+            <i class="fa-solid fa-paw fs-1 mb-3"></i>
+            <p class="mb-0 fs-5">Aucun animal trouvé.</p>
+        </div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {% for animal in animaux %}
+                <div class="col">
+                    <div class="animal-card admin-animal-card">
+
+                        {% if animal.image %}
+                            <img src="{{ asset('uploads/animaux/' ~ animal.image) }}" alt="{{ animal.nom }}">
+                        {% else %}
+                            <div class="animal-noimg"><i class="fa-solid fa-paw"></i></div>
+                        {% endif %}
+
+                        <div class="card-body">
+                            <div>
+                                <div class="animal-nom">{{ animal.nom }}</div>
+                                <small class="text-muted">{{ animal.categorie.nom }}</small>
+                            </div>
+                            {% if animal.statut == 'disponible' %}
+                                <span class="badge-statut badge-disponible">Disponible</span>
+                            {% else %}
+                                <span class="badge-statut badge-adopte">Adopté</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="admin-actions">
+                            <a href="{{ path('admin_animal_edit', {id: animal.id}) }}" class="btn-icon btn-edit" title="Modifier">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <form method="post" action="{{ path('admin_animal_delete', {id: animal.id}) }}"
+                                onsubmit="return confirm('Supprimer {{ animal.nom }} ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ animal.id) }}">
+                                <button class="btn-icon btn-delete" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% endblock %}

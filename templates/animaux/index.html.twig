@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos animaux - Refuge des Animaux{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    <h1 class="section-title"><i class="fa-solid fa-paw"></i>Nos animaux</h1>
+
+    <form method="get" action="{{ path('app_animaux') }}" class="mb-4 mx-auto" style="max-width: 700px;">
+        <div class="input-group input-icon">
+            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input type="text" name="q" value="{{ motCle }}" class="form-control"
+            placeholder="Rechercher par nom ou catégorie...">
+            <button class="btn btn-violet" type="submit">Rechercher</button>
+        </div>
+        {% if motCle %}
+            <p class="mt-2 mb-0 small text-center">
+                {{ animaux|length }} résultat(s) pour « <strong>{{ motCle }}</strong> » ·
+                <a href="{{ path('app_animaux') }}">Tout afficher</a>
+            </p>
+        {% endif %}
+    </form>
+
+    {% if animaux is empty %}
+        <div class="empty-box">
+            <i class="fa-solid fa-paw fs-1 mb-3"></i>
+            <p class="mb-0 fs-5">Aucun animal trouvé.</p>
+        </div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {% for animal in animaux %}
+                <div class="col">
+                    <a href="{{ path('app_animal_show', {id: animal.id}) }}" class="text-decoration-none text-reset">
+                        <div class="animal-card admin-animal-card">
+
+                            {% if animal.image %}
+                                <img src="{{ asset('uploads/animaux/' ~ animal.image) }}" alt="{{ animal.nom }}">
+                            {% else %}
+                                <div class="animal-noimg"><i class="fa-solid fa-paw"></i></div>
+                            {% endif %}
+
+                            <div class="card-body">
+                                <div>
+                                    <div class="animal-nom">{{ animal.nom }}</div>
+                                    <small class="text-muted">{{ animal.categorie.nom }}</small>
+                                </div>
+                                {% if animal.statut == 'disponible' %}
+                                    <span class="badge-statut badge-disponible">Disponible</span>
+                                {% else %}
+                                    <span class="badge-statut badge-adopte">Adopté</span>
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block admin_content %}
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="admin-page-title mb-0"><i class="fa-solid fa-tags"></i>Gestion des catégories</h1>
+        <a href="{{ path('admin_categorie_new') }}" class="btn btn-violet">
+            <i class="fa-solid fa-plus me-1"></i> Ajouter une catégorie
+        </a>
+    </div>
+
+    <div class="admin-box">
+        {% if categories is empty %}
+            <p class="text-center text-muted my-4">Aucune catégorie. Commencez par en ajouter une !</p>
+        {% else %}
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Nom</th>
+                        <th>Nombre d'animaux</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for categorie in categories %}
+                        <tr>
+                            {# 📸 Photo #}
+                            <td>
+                                {% if categorie.image %}
+                                    <img src="{{ asset('uploads/categories/' ~ categorie.image) }}" alt="{{ categorie.nom }}"
+                                         style="width:70px; height:50px; object-fit:cover; border-radius:10px;">
+                                {% else %}
+                                    <div class="d-flex align-items-center justify-content-center"
+                                         style="width:70px; height:50px; border-radius:10px; background:var(--violet-light); color:var(--violet);">
+                                        <i class="fa-solid fa-paw"></i>
+                                    </div>
+                                {% endif %}
+                            </td>
+
+                            <td class="fw-semibold">{{ categorie.nom }}</td>
+                            <td>{{ categorie.animaux|length }}</td>
+
+                            <td class="text-center">
+                                <a href="{{ path('admin_categorie_edit', {id: categorie.id}) }}" class="btn-icon btn-edit" title="Modifier">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <form method="post" action="{{ path('admin_categorie_delete', {id: categorie.id}) }}" class="d-inline"
+                                      onsubmit="return confirm('Supprimer la catégorie {{ categorie.nom }} ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ categorie.id) }}">
+                                    <button class="btn-icon btn-delete" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+
+{% endblock %}

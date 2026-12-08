@@ -1,0 +1,58 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block admin_content %}
+
+    <h1 class="admin-page-title"><i class="fa-solid fa-users"></i>Utilisateurs</h1>
+
+    <div class="admin-box">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Nom complet</th>
+                        <th>Email</th>
+                        <th class="text-center">Rôle</th>
+                        <th class="text-center">Demandes</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for utilisateur in utilisateurs %}
+                        {% set estAdmin = 'ROLE_ADMIN' in utilisateur.roles %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="user-avatar m-0" style="width:40px; height:40px; font-size:1.1rem; border-width:2px;">
+                                        <i class="fa-solid {{ estAdmin ? 'fa-crown' : 'fa-user' }}"></i>
+                                    </div>
+                                    <span class="fw-semibold">{{ utilisateur.nomComplet }}</span>
+                                </div>
+                            </td>
+                            <td>{{ utilisateur.email }}</td>
+                            <td class="text-center">
+                                {% if estAdmin %}
+                                    <span class="badge-statut" style="background:#f1ebfa; color:#7b4fc4;"> Admin</span>
+                                {% else %}
+                                    <span class="badge-statut" style="background:#eaf1fd; color:#2b6fd6;">Utilisateur</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">{{ utilisateur.demandes|length }}</td>
+                            <td class="text-center">
+                                {% if estAdmin %}
+                                    <small class="text-muted">—</small>
+                                {% else %}
+                                    <form method="post" action="{{ path('admin_utilisateur_delete', {id: utilisateur.id}) }}" class="d-inline"
+                                          onsubmit="return confirm('Supprimer {{ utilisateur.nomComplet }} et toutes ses demandes ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ utilisateur.id) }}">
+                                        <button class="btn-icon btn-delete" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+{% endblock %}

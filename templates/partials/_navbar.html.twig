@@ -1,0 +1,41 @@
+{% set route = app.request.attributes.get('_route') %}
+
+<nav class="navbar navbar-expand-lg navbar-refuge sticky-top">
+    <div class="container">
+        {# Logo #}
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <i class="fa-solid fa-paw"></i>Refuge des Animaux
+        </a>
+
+        {# Bouton menu sur téléphone #}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            {# Liens au centre #}
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link {{ route starts with 'app_animal' ? 'active' }}" href="{{ path('app_animaux') }}">Animaux</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}#apropos">À propos</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}#contact">Contact</a></li>
+            </ul>
+
+            {# Boutons à droite : changent selon qui est connecté #}
+            <div class="d-flex gap-2">
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a class="btn btn-outline-violet" href="{{ path('admin_dashboard') }}"><i class="fa-solid fa-gauge"></i> Administration</a>
+                {% elseif is_granted('ROLE_USER') %}
+                    <a class="btn btn-outline-violet" href="{{ path('user_dashboard') }}"><i class="fa-solid fa-user"></i> Mon espace</a>
+                {% endif %}
+
+                {% if app.user %}
+                    <a class="btn btn-violet" href="{{ path('app_logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+                {% else %}
+                    <a class="btn btn-outline-violet" href="{{ path('app_login') }}">Connexion</a>
+                    <a class="btn btn-violet" href="{{ path('app_register') }}">Inscription</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

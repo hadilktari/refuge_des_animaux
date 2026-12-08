@@ -1,0 +1,17 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # 🔒 Sécurité des sessions
+    session:
+        cookie_lifetime: 0      # le cookie est supprimé quand on ferme le navigateur
+        gc_maxlifetime: 900     # la session expire après 15 min d'inactivité (900 secondes)
+        gc_probability: 1       # vérifier les sessions expirées...
+        gc_divisor: 1           # ...à chaque visite
+        cookie_secure: auto
+        cookie_samesite: lax
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

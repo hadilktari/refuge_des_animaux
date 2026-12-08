@@ -1,0 +1,34 @@
+{% extends 'espace/base_espace.html.twig' %}
+
+{% block espace_content %}
+
+    <h1 class="admin-page-title"><i class="fa-solid fa-user"></i>Mon profil</h1>
+
+    <div class="admin-box" style="max-width: 600px;">
+        <div class="text-center mb-4">
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <h4 class="fw-bold mb-0">{{ app.user.nomComplet|capitalize }}</h4>
+            <small class="text-muted">Membre du Refuge des Animaux 🐾</small>
+        </div>
+
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between">
+                <span><i class="fa-solid fa-user-pen me-2" style="color:var(--violet)"></i>Nom complet</span>
+                <strong>{{ app.user.nomComplet }}</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span><i class="fa-solid fa-envelope me-2" style="color:var(--violet)"></i>Email</span>
+                <strong>{{ app.user.email }}</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span><i class="fa-solid fa-id-badge me-2" style="color:var(--violet)"></i>Rôle</span>
+                <strong>Utilisateur</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span><i class="fa-solid fa-heart me-2" style="color:var(--violet)"></i>Demandes envoyées</span>
+                <strong>{{ app.user.demandes|length }}</strong>
+            </li>
+        </ul>
+    </div>
+
+{% endblock %}

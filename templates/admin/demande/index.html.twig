@@ -1,0 +1,107 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block admin_content %}
+
+    <h1 class="admin-page-title"><i class="fa-solid fa-clipboard-list"></i>Demandes d'adoption</h1>
+
+    {# ===== Filtres par statut ===== #}
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{{ path('admin_demande_index') }}"
+           class="btn {{ filtre is empty ? 'btn-violet' : 'btn-outline-violet' }}">Toutes</a>
+        <a href="{{ path('admin_demande_index', {statut: 'en_attente'}) }}"
+           class="btn {{ filtre == 'en_attente' ? 'btn-violet' : 'btn-outline-violet' }}">🟠 En attente</a>
+        <a href="{{ path('admin_demande_index', {statut: 'acceptee'}) }}"
+           class="btn {{ filtre == 'acceptee' ? 'btn-violet' : 'btn-outline-violet' }}">✅ Acceptées</a>
+        <a href="{{ path('admin_demande_index', {statut: 'refusee'}) }}"
+           class="btn {{ filtre == 'refusee' ? 'btn-violet' : 'btn-outline-violet' }}">❌ Refusées</a>
+    </div>
+
+    <div class="admin-box">
+        {% if demandes is empty %}
+            <p class="text-center text-muted my-4">Aucune demande.</p>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 table-demandes">
+                    <thead>
+                        <tr>
+                            <th>Animal</th>
+                            <th>Demandeur</th>
+                            <th>Date</th>
+                            <th>Message</th>
+                            <th class="text-center">Statut</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for demande in demandes %}
+                            <tr>
+                                {# Animal #}
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        {% if demande.animal.image %}
+                                            <img src="{{ asset('uploads/animaux/' ~ demande.animal.image) }}" alt="{{ demande.animal.nom }}">
+                                        {% endif %}
+                                        <div>
+                                            <div class="fw-semibold">{{ demande.animal.nom }}</div>
+                                            <small class="text-muted">{{ demande.animal.categorie.nom }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                {# Demandeur #}
+                                <td>
+                                    <div class="fw-semibold">{{ demande.utilisateur.nomComplet }}</div>
+                                    <small class="text-muted">{{ demande.utilisateur.email }}</small>
+                                </td>
+
+                                {# Date #}
+                                <td>{{ demande.dateDemande|date('d/m/Y') }}</td>
+
+                                {# Message (raccourci) #}
+                                <td style="max-width: 220px;">
+                                    {% if demande.message %}
+                                        <small title="{{ demande.message }}">{{ demande.message|length > 60 ? demande.message|slice(0, 60) ~ '...' : demande.message }}</small>
+                                    {% else %}
+                                        <small class="text-muted">—</small>
+                                    {% endif %}
+                                </td>
+
+                                {# Statut #}
+                                <td class="text-center">
+                                    {% if demande.statut == 'en_attente' %}
+                                        <span class="badge-statut badge-en_attente">En attente</span>
+                                    {% elseif demande.statut == 'acceptee' %}
+                                        <span class="badge-statut badge-acceptee">Acceptée</span>
+                                    {% else %}
+                                        <span class="badge-statut badge-refusee">Refusée</span>
+                                    {% endif %}
+                                </td>
+
+                                {# Actions : seulement si "en attente" #}
+                                <td class="text-center">
+                                    {% if demande.statut == 'en_attente' %}
+                                        <div class="d-flex gap-2 justify-content-center">
+                                            <form method="post" action="{{ path('admin_demande_accepter', {id: demande.id}) }}"
+                                                  onsubmit="return confirm('Accepter la demande de {{ demande.utilisateur.nomComplet }} pour {{ demande.animal.nom }} ?');">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('accepter' ~ demande.id) }}">
+                                                <button class="btn btn-success btn-sm"><i class="fa-solid fa-check me-1"></i>Accepter</button>
+                                            </form>
+                                            <form method="post" action="{{ path('admin_demande_refuser', {id: demande.id}) }}"
+                                                  onsubmit="return confirm('Refuser cette demande ?');">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('refuser' ~ demande.id) }}">
+                                                <button class="btn btn-danger btn-sm"><i class="fa-solid fa-xmark me-1"></i>Refuser</button>
+                                            </form>
+                                        </div>
+                                    {% else %}
+                                        <small class="text-muted">Traitée</small>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+
+{% endblock %}

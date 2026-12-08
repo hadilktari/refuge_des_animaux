@@ -1,0 +1,45 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block admin_content %}
+
+    <h1 class="admin-page-title"><i class="fa-solid fa-paw"></i>{{ titre }}</h1>
+
+    <div class="admin-box" style="max-width: 750px;">
+        {{ form_start(form) }}
+
+            <div class="row">
+                <div class="col-md-6">{{ form_row(form.nom) }}</div>
+                <div class="col-md-6">{{ form_row(form.categorie) }}</div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">{{ form_row(form.age) }}</div>
+                <div class="col-md-6">{{ form_row(form.statut) }}</div>
+            </div>
+
+            {{ form_row(form.description) }}
+
+            {% if animal.image %}
+                <div class="mb-2">
+                    <p class="mb-1 fw-semibold">Photo actuelle :</p>
+                    <img src="{{ asset('uploads/animaux/' ~ animal.image) }}" alt="{{ animal.nom }}"
+                        style="width:160px; height:120px; object-fit:cover; border-radius:12px;">
+                </div>
+            {% endif %}
+
+            {{ form_row(form.imageFile) }}
+            {% if animal.image %}
+                <p class="text-muted small">Laissez vide pour garder la photo actuelle.</p>
+            {% endif %}
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-violet">
+                    <i class="fa-solid fa-check me-1"></i> Enregistrer
+                </button>
+                <a href="{{ path('admin_animal_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+
+        {{ form_end(form) }}
+    </div>
+
+{% endblock %}
